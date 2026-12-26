@@ -11,7 +11,7 @@ EXTRA_ARGS += --std=08
 SIM_BUILD = sim_build/$(DUT)
 
 # Generics. Without OUT_WIDTH on the command line the RTL default is tested,
-# e.g. `make OUT_WIDTH=16` reproduces the blog design.
+# e.g. `make OUT_WIDTH=16` reproduces the 16-bit overflow.
 IN_WIDTH ?= 8
 SIM_ARGS += -gG_IN_WIDTH=$(IN_WIDTH)
 ifdef OUT_WIDTH
@@ -30,7 +30,7 @@ all-duts:
 	$(MAKE) --no-print-directory DUT=cmul_4m_nopipe
 	$(MAKE) --no-print-directory DUT=cmul_3m
 
-# Reproduce the blog bug: with 16-bit outputs both designs must FAIL, and fail
+# Reproduce the overflow: with 16-bit outputs both designs must FAIL, and fail
 # for the right reason (the -128 overflow). The log is kept as evidence.
 .PHONY: bug
 bug:

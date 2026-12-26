@@ -16,7 +16,7 @@ Target: MYIR Z-turn board, Zynq-7020 `xc7z020clg400-1` (synthesis only, no board
 - [x] 5. `tests/cmul_model.py`: exact Python reference with overflow message
 - [x] 6. `tests/test_cmul.py`: 6 tests (known values, −128 corner, 1296 corners, 20k random, latency, reset)
 - [x] 7. 16-bit run fails on (−128, −128, −128, −128): imag −32768 vs 32768; log in `docs/overflow_failure.log`
-- [x] 8. Commit `fb65635`: designs at 16-bit blog spec, corner tests fail
+- [x] 8. Commit `fb65635`: designs with 16-bit output, corner tests fail
 
 ## Stage 4: Fix and hardening
 - [x] 9. Default `G_OUT_WIDTH` = 17 (2N+1): 6/6 tests pass on all three designs
