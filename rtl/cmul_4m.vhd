@@ -37,6 +37,12 @@ architecture rtl of cmul_4m is
   signal p_rr, p_ii, p_ri, p_ir  : signed(C_PROD_W - 1 downto 0);
   signal re3, im3                : signed(C_FULL_W - 1 downto 0);
   signal valid_pipe              : std_logic_vector(1 to C_LATENCY);
+
+  -- Vivado's default inference builds 8x8 multipliers in LUTs (measured:
+  -- 0 DSP, 325 LUTs, 186 MHz). Force the products and the add/sub into DSP48E1
+  -- slices so the 4-mult vs 3-mult comparison is DSP against DSP.
+  attribute use_dsp : string;
+  attribute use_dsp of p_rr, p_ii, p_ri, p_ir, re3, im3 : signal is "yes";
 begin
   process (clk)
   begin

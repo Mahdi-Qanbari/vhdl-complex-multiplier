@@ -1,0 +1,5 @@
+design=cmul_3m
+out_width=16
+part=xc7z020clg400-1
+period_ns=2.500
+vivado=2022.1

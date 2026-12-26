@@ -37,6 +37,10 @@ architecture rtl of cmul_4m_nopipe is
   signal ar1, ai1, br1, bi1 : signed(G_IN_WIDTH - 1 downto 0);
   signal re2, im2           : signed(C_FULL_W - 1 downto 0);
   signal valid_pipe         : std_logic_vector(1 to C_LATENCY);
+
+  -- Force DSP48E1 use (Vivado's default puts 8x8 multipliers in LUTs).
+  attribute use_dsp : string;
+  attribute use_dsp of re2, im2 : signal is "yes";
 begin
   process (clk)
   begin
