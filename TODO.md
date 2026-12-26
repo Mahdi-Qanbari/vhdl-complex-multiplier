@@ -16,13 +16,13 @@ Target: MYIR Z-turn board, Zynq-7020 `xc7z020clg400-1` (synthesis only, no board
 - [x] 5. `tests/cmul_model.py`: exact Python reference with overflow message
 - [x] 6. `tests/test_cmul.py`: 6 tests (known values, −128 corner, 1296 corners, 20k random, latency, reset)
 - [x] 7. 16-bit run fails on (−128, −128, −128, −128): imag −32768 vs 32768; log in `docs/overflow_failure.log`
-- [x] 8. Commit `fb65635`: designs with 16-bit output, corner tests fail
+- [x] 8. Commit `8ad9c71`: designs with 16-bit output, corner tests fail
 
 ## Stage 4: Fix and hardening
 - [x] 9. Default `G_OUT_WIDTH` = 17 (2N+1): 6/6 tests pass on all three designs
 - [x] 10. `make bug`: asserts that 16 bits fails, and fails for the overflow reason
 - [x] 11. `tools/mutation_check.sh`: 7/7 injected bugs caught
-- [x] 12. Commit `7a16d55`: fix, output widened to 2N+1 = 17 bits, plus mutation check
+- [x] 12. Commit `76322b8`: fix, output widened to 2N+1 = 17 bits, plus mutation check
 
 ## Stage 5: Vivado results (other PC, no board)
 - [x] 13. `syn/run_vivado.tcl` (default part `xc7z020clg400-1`) + `syn/cmul_ooc.xdc` (2.5 ns)
@@ -30,7 +30,7 @@ Target: MYIR Z-turn board, Zynq-7020 `xc7z020clg400-1` (synthesis only, no board
 - [x] 15. Run 1 (Vivado 2022.1): `results/run1_default_inference_vivado2022.1.csv`
 - [x] 16. DSP check. 3-mult = 3 DSP ✓; 4-mult = **0 DSP** (Vivado used LUTs), so `use_dsp = "yes"` was added to `cmul_4m` and `cmul_4m_nopipe`
 - [x] 16a. Run 1 table and analysis in `README.md`
-- [x] 16b. Run 2 (5 configs): `results/results.csv` + `syn/reports/`; the CSV regenerates identically from the reports; host and paths scrubbed (commit `afd436a`)
+- [x] 16b. Run 2 (5 configs): `results/results.csv` + `syn/reports/`; the CSV regenerates identically from the reports; host and paths scrubbed (commit `9d7a6b2`)
 - [x] 16c. 4-mult = 4 DSP ✓, 3-mult = 3 DSP ✓; 3-mult is also faster (309 vs 257 MHz); README §6 written
 - [x] 16d. Critical paths: 3-mult = shared product P → fabric → C port (confirmed); 4-mult = two post-adders chained through PCOUT→PCIN in one cycle
 - [ ] 16e. *(optional)* pipeline both to their best: P reg in the first 4-mult slice (latency 4), CREG in 3-mult (latency 6); rerun Vivado
