@@ -1,5 +1,7 @@
 # Resource-optimized complex multiplier for Zynq-7020
 
+[![CI](https://github.com/Mahdi-Qanbari/vhdl-complex-multiplier/actions/workflows/test.yml/badge.svg)](https://github.com/Mahdi-Qanbari/vhdl-complex-multiplier/actions/workflows/test.yml)
+
 **4 → 3 DSP48E1 per complex multiply, plus a corner-case overflow found by verification and fixed.**
 
 Two fully pipelined VHDL-2008 complex multipliers for 8-bit signed inputs: the
@@ -199,7 +201,7 @@ testbench. Each mutant must make at least one test fail. **Result: 7/7 caught.**
 | 3m-valid-pipe-short | `out_valid` one cycle early |
 | 3m-fix-reverted-16-bit | output back to 16 bits |
 
-**CI** ([../.github/workflows/test.yml](../.github/workflows/test.yml)) runs both
+**CI** ([.github/workflows/test.yml](.github/workflows/test.yml)) runs all three
 designs, the expected-failure check and the mutation check on every push.
 
 ## 6. Results
@@ -304,7 +306,7 @@ differences of a few MHz are within normal tool variation.
 
 ## 8. Reproduce
 
-Requirements: GHDL (VHDL-2008) and `pip install -r ../requirements.txt` (cocotb 2.x).
+Requirements: GHDL (VHDL-2008) and `pip install -r requirements.txt` (cocotb 2.x).
 
 ```sh
 make all-duts                 # all tests, all three designs
@@ -353,3 +355,13 @@ TODO.md                   project status by stage
   Zynq PS, comparing results with software on the ARM cores.
 - Rounding/saturation output options (for systems that must keep a 16-bit bus)
   are not implemented.
+
+## Related
+
+- [vhdl-axis-fifo-cocotb](https://github.com/Mahdi-Qanbari/vhdl-axis-fifo-cocotb):
+  AXI4-Stream FIFO with the same cocotb verification approach (reference
+  model, scoreboard, mutation check, CI).
+
+## License
+
+MIT, see [LICENSE](LICENSE).

@@ -16,13 +16,13 @@ Target: MYIR Z-turn board, Zynq-7020 `xc7z020clg400-1` (synthesis only, no board
 - [x] 5. `tests/cmul_model.py`: exact Python reference with overflow message
 - [x] 6. `tests/test_cmul.py`: 6 tests (known values, −128 corner, 1296 corners, 20k random, latency, reset)
 - [x] 7. 16-bit run fails on (−128, −128, −128, −128): imag −32768 vs 32768; log in `docs/overflow_failure.log`
-- [x] 8. Commit `d1acf7c`: designs at 16-bit blog spec, corner tests fail
+- [x] 8. Commit `fb65635`: designs at 16-bit blog spec, corner tests fail
 
 ## Stage 4: Fix and hardening
 - [x] 9. Default `G_OUT_WIDTH` = 17 (2N+1): 6/6 tests pass on all three designs
 - [x] 10. `make bug`: asserts that 16 bits fails, and fails for the overflow reason
 - [x] 11. `tools/mutation_check.sh`: 7/7 injected bugs caught
-- [x] 12. Commit `54f9e63`: fix, output widened to 2N+1 = 17 bits, plus mutation check
+- [x] 12. Commit `7a16d55`: fix, output widened to 2N+1 = 17 bits, plus mutation check
 
 ## Stage 5: Vivado results (other PC, no board)
 - [x] 13. `syn/run_vivado.tcl` (default part `xc7z020clg400-1`) + `syn/cmul_ooc.xdc` (2.5 ns)
@@ -30,17 +30,17 @@ Target: MYIR Z-turn board, Zynq-7020 `xc7z020clg400-1` (synthesis only, no board
 - [x] 15. Run 1 (Vivado 2022.1): `results/run1_default_inference_vivado2022.1.csv`
 - [x] 16. DSP check. 3-mult = 3 DSP ✓; 4-mult = **0 DSP** (Vivado used LUTs), so `use_dsp = "yes"` was added to `cmul_4m` and `cmul_4m_nopipe`
 - [x] 16a. Run 1 table and analysis in `README.md`
-- [x] 16b. Run 2 (5 configs): `results/results.csv` + `syn/reports/`; the CSV regenerates identically from the reports; host and paths scrubbed (commit `a87d085`)
+- [x] 16b. Run 2 (5 configs): `results/results.csv` + `syn/reports/`; the CSV regenerates identically from the reports; host and paths scrubbed (commit `afd436a`)
 - [x] 16c. 4-mult = 4 DSP ✓, 3-mult = 3 DSP ✓; 3-mult is also faster (309 vs 257 MHz); README §6 written
 - [x] 16d. Critical paths: 3-mult = shared product P → fabric → C port (confirmed); 4-mult = two post-adders chained through PCOUT→PCIN in one cycle
 - [ ] 16e. *(optional)* pipeline both to their best: P reg in the first 4-mult slice (latency 4), CREG in 3-mult (latency 6); rerun Vivado
 
 ## Stage 6: Docs and CI
 - [x] 17. `README.md`: aim, maths, pipelines, flow, bug story, fix, verification, how to run
-- [x] 18. Link from the root `README.md`
-- [x] 19. `complex-multiplier` job in `.github/workflows/test.yml`
-- [x] 19a. Project `.gitignore`; docs + CI committed on branch `complex-multiplier`
-- [ ] 20. Merge into `main`, push, and confirm that CI is green *(waiting for your go-ahead)*
+- [ ] 18. *(optional)* Link to this repo from the vhdl-axis-fifo-cocotb README
+- [x] 19. CI in `.github/workflows/test.yml`: 3 designs, `make bug`, mutation check, results regeneration
+- [x] 19a. Moved into its own repo `vhdl-complex-multiplier` (history kept), with `.gitignore`, LICENSE, requirements
+- [ ] 20. Push to GitHub (public) and confirm that CI is green
 
 ## Stage 7: CV
 - [ ] 21. CV line (now backed by measurements): "Reduced DSP use from 4 to 3 per complex multiplier (−25 %) while raising Fmax from 257 to 309 MHz on a Zynq-7020, and fixed a corner-case overflow found by a self-checking testbench."

@@ -1,0 +1,56 @@
+name: Complex multiplier verification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dut: [cmul_4m, cmul_4m_nopipe, cmul_3m]
+    name: simulation (${{ matrix.dut }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install GHDL
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ghdl
+      - name: Install cocotb
+        run: python -m pip install -r requirements.txt
+      - name: Run all tests (17-bit output)
+        run: make DUT=${{ matrix.dut }}
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.dut }}
+          path: results.xml
+
+  overflow-and-mutations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install GHDL
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ghdl
+      - name: Install cocotb
+        run: python -m pip install -r requirements.txt
+      - name: Blog bug reproduces (16-bit outputs must fail on the -128 corner)
+        run: make bug
+      - name: Check that injected bugs are detected
+        run: ./tools/mutation_check.sh
+      - name: Results table regenerates from the committed Vivado reports
+        run: python syn/collect_results.py && git diff --exit-code results/results.csv
