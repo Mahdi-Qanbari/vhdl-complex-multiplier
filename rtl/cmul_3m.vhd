@@ -24,7 +24,7 @@ use work.cmul_pkg.all;
 entity cmul_3m is
   generic (
     G_IN_WIDTH  : positive := 8;
-    G_OUT_WIDTH : positive := 16  -- blog spec: 8-bit in, 16-bit out
+    G_OUT_WIDTH : positive := 17  -- 2*G_IN_WIDTH + 1: holds every product, incl. -128 corner
   );
   port (
     clk       : in  std_logic;
