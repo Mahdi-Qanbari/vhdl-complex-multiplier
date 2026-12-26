@@ -1,0 +1,15 @@
+# Simulation (GHDL + cocotb)
+sim_build/
+results.xml
+__pycache__/
+*.vcd
+*.ghw
+work-obj*.cf
+docs/run.log
+
+# Vivado batch-run byproducts (syn/reports/*.rpt and results/*.csv are kept)
+.Xil/
+vivado*.jou
+vivado*.log
+*.dcp
+*.str

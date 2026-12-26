@@ -1,0 +1,20 @@
+===== cmul_4m, OUT_WIDTH=16 =====
+200.00ns ERROR    cocotb.cmul_4m                     (-128, -128, -128, -128) -> imag: got -32768, expected 32768 (overflows signed 16-bit)
+285.00ns ERROR    cocotb.cmul_4m                     (-128, -128, -128, -128) -> imag: got -32768, expected 32768 (overflows signed 16-bit)
+test_cmul.test_known_values  PASS
+test_cmul.test_overflow_corner  FAIL
+test_cmul.test_corner_cross_product  FAIL
+test_cmul.test_random_stream  PASS
+test_cmul.test_latency  PASS
+test_cmul.test_reset_midstream  PASS
+TESTS=6 PASS=4 FAIL=2 SKIP=0
+===== cmul_3m, OUT_WIDTH=16 =====
+240.00ns ERROR    cocotb.cmul_3m                     (-128, -128, -128, -128) -> imag: got -32768, expected 32768 (overflows signed 16-bit)
+345.00ns ERROR    cocotb.cmul_3m                     (-128, -128, -128, -128) -> imag: got -32768, expected 32768 (overflows signed 16-bit)
+test_cmul.test_known_values  PASS
+test_cmul.test_overflow_corner  FAIL
+test_cmul.test_corner_cross_product  FAIL
+test_cmul.test_random_stream  PASS
+test_cmul.test_latency  PASS
+test_cmul.test_reset_midstream  PASS
+TESTS=6 PASS=4 FAIL=2 SKIP=0
