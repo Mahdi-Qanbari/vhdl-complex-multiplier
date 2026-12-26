@@ -40,7 +40,7 @@ Target: MYIR Z-turn board, Zynq-7020 `xc7z020clg400-1` (synthesis only, no board
 - [ ] 18. *(optional)* Link to this repo from the vhdl-axis-fifo-cocotb README
 - [x] 19. CI in `.github/workflows/test.yml`: 3 designs, `make bug`, mutation check, results regeneration
 - [x] 19a. Moved into its own repo `vhdl-complex-multiplier` (history kept), with `.gitignore`, LICENSE, requirements
-- [ ] 20. Push to GitHub (public) and confirm that CI is green
+- [x] 20. Pushed to github.com/Mahdi-Qanbari/vhdl-complex-multiplier (public); CI passes (4/4 jobs)
 
 ## Stage 7: CV
 - [ ] 21. CV line (now backed by measurements): "Reduced DSP use from 4 to 3 per complex multiplier (−25 %) while raising Fmax from 257 to 309 MHz on a Zynq-7020, and fixed a corner-case overflow found by a self-checking testbench."
