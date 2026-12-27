@@ -13,3 +13,6 @@ vivado*.jou
 vivado*.log
 *.dcp
 *.str
+
+# Local notes (kept on disk, not published)
+TODO.md
